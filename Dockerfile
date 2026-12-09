@@ -5,13 +5,13 @@
 # a FROM built from an ARG cannot be tracked.
 ARG PG_MAJOR=17
 
-FROM docker.io/databasus/verification-postgres:12@sha256:38fa2d09851af8b5a5ba9786b8318956f53d7ebe476888f355f501dd9f6b1744 AS base-12
-FROM docker.io/databasus/verification-postgres:13@sha256:68642bfcb58c304e3afd9409b6d692a4d055d992f00c31d41e74fd8855f89b7c AS base-13
-FROM docker.io/databasus/verification-postgres:14@sha256:3bcdab2db0ecc794bc95251e33c4b80386032d1d4225dd1c69e91225088167ce AS base-14
-FROM docker.io/databasus/verification-postgres:15@sha256:415507a37b468871e805b3ddc1d9b1490e68243615b492bddedbfd029fa64529 AS base-15
-FROM docker.io/databasus/verification-postgres:16@sha256:ee74cc25db477ef11be39d30d63d3c08b05da609b2244eca3f5e7c82274eb669 AS base-16
-FROM docker.io/databasus/verification-postgres:17@sha256:6dc49ec59af84db9529b5c0749a0691a6062efbe21be347c94d493a3e582c1df AS base-17
-FROM docker.io/databasus/verification-postgres:18@sha256:8ac837e3c594b0d4aee23518a5c310291a117a646c9f474b2bf1e95f0715be0a AS base-18
+FROM docker.io/databasus/verification-postgres:12@sha256:fc49c089229e9cea2c7145bb4845cc37097526add822f620517bb682f7e37ffe AS base-12
+FROM docker.io/databasus/verification-postgres:13@sha256:68ef360b7e757a5d0760a99892f6cc90a28ebb363eae96bdd9269e5948c843bf AS base-13
+FROM docker.io/databasus/verification-postgres:14@sha256:4576b151ecee301a20441564f1e19ec82fa31b9465631512ee531713107ad5d3 AS base-14
+FROM docker.io/databasus/verification-postgres:15@sha256:9a51d876bee0d80f942993d9f9f656914773eda1d8f8e75b9ef51c1b097a822a AS base-15
+FROM docker.io/databasus/verification-postgres:16@sha256:0b77f231a08fd4a5d79289d32ba1a817d4ff8e1bc87c3149dae6240897e4841a AS base-16
+FROM docker.io/databasus/verification-postgres:17@sha256:b4e7108a4418bbba6e2bb4ec19e950a6e34607d9e0c1a499c778cb5328ec10da AS base-17
+FROM docker.io/databasus/verification-postgres:18@sha256:736e77697a125bc139ca93c8ebdf41d5f208afe3255017c256d137fe05f21170 AS base-18
 
 FROM base-${PG_MAJOR}
 
