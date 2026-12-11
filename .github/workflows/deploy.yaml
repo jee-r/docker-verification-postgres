@@ -62,6 +62,17 @@ jobs:
       - name: Test extensions
         run: sh scripts/test.sh verification-postgres:test-${{ matrix.pg_major }} ${{ matrix.pg_major }}
 
+      # Since Databasus v3.76.0 the agent pulls <repo>:<major>.<minor>, using the
+      # source database's version. Read it from the built image, not the matrix.
+      - name: Read PostgreSQL version
+        run: |
+          pg_version="$(docker run --rm --entrypoint postgres verification-postgres:test-${{ matrix.pg_major }} -V | awk '{print $3}')"
+          case "${pg_version}" in
+            ${{ matrix.pg_major }}.*) ;;
+            *) echo "ERROR: unexpected PostgreSQL version '${pg_version}'" >&2; exit 1 ;;
+          esac
+          echo "PG_VERSION=${pg_version}" >> "$GITHUB_ENV"
+
       # Reuses the builder's local layer cache from the test build above.
       - name: Build and push
         uses: docker/build-push-action@v7
@@ -72,4 +83,5 @@ jobs:
           push: true
           tags: |
             ${{ env.IMAGE }}:${{ matrix.pg_major }}
+            ${{ env.IMAGE }}:${{ env.PG_VERSION }}
             ${{ env.IMAGE }}:${{ matrix.pg_major }}-${{ env.SHORT_SHA }}
