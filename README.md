@@ -47,12 +47,12 @@ runs `CREATE EXTENSION` for each of them.
 
 ## Usage
 
-The Databasus verification agent appends the source database's version to its image
-repository: `:<major>.<minor>` since v3.76.0, `:<major>` before. If that tag does not
-exist, it silently falls back to the stock `postgres` image, without these extensions.
-So a source on a newer minor than the latest build here fails its verification until
-the next build picks up the upstream image of that minor. Point the agent at this
-repository:
+The Databasus verification agent appends to its image repository the PostgreSQL version
+its release pins for the source's major: `:<major>.<minor>` since v3.76.0, `:<major>`
+before. If that tag does not exist, it silently falls back to the stock `postgres` image,
+without these extensions. Upstream builds its images with the same pinned versions, so
+when a Databasus release pins a new minor, verifications fail until the Renovate digest
+bump here publishes that minor. Point the agent at this repository:
 
 ```
 verificationPgImageRepo = ghcr.io/jee-r/verification-postgres
