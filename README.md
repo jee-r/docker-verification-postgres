@@ -29,7 +29,8 @@ Platforms: `linux/amd64`, `linux/arm64`.
 
 | Tag | Description |
 |---|---|
-| `12` … `18` | Latest build for that PostgreSQL major (what the agent pulls) |
+| `<major>.<minor>` (e.g. `17.12`) | Latest build for that PostgreSQL version (what the agent pulls since Databasus v3.76.0) |
+| `12` … `18` | Latest build for that PostgreSQL major (what older agents pull) |
 | `<major>-<short-sha>` | Immutable build reference |
 
 ### Extensions per major
@@ -46,8 +47,12 @@ runs `CREATE EXTENSION` for each of them.
 
 ## Usage
 
-The Databasus verification agent appends `:<major>` to its image repository. Point it at
-this one:
+The Databasus verification agent appends the source database's version to its image
+repository: `:<major>.<minor>` since v3.76.0, `:<major>` before. If that tag does not
+exist, it silently falls back to the stock `postgres` image, without these extensions.
+So a source on a newer minor than the latest build here fails its verification until
+the next build picks up the upstream image of that minor. Point the agent at this
+repository:
 
 ```
 verificationPgImageRepo = ghcr.io/jee-r/verification-postgres
