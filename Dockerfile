@@ -12,6 +12,7 @@ FROM docker.io/databasus/verification-postgres:15@sha256:9a51d876bee0d80f942993d
 FROM docker.io/databasus/verification-postgres:16@sha256:0b77f231a08fd4a5d79289d32ba1a817d4ff8e1bc87c3149dae6240897e4841a AS base-16
 FROM docker.io/databasus/verification-postgres:17@sha256:b4e7108a4418bbba6e2bb4ec19e950a6e34607d9e0c1a499c778cb5328ec10da AS base-17
 FROM docker.io/databasus/verification-postgres:18@sha256:736e77697a125bc139ca93c8ebdf41d5f208afe3255017c256d137fe05f21170 AS base-18
+FROM docker.io/databasus/verification-postgres:19@sha256:b8592c017482daef61bc736ee1a1ffbfc0bdc2c5acb908b5f13b350f23295709 AS base-19
 
 FROM base-${PG_MAJOR}
 
