@@ -30,7 +30,7 @@ Platforms: `linux/amd64`, `linux/arm64`.
 | Tag | Description |
 |---|---|
 | `<major>.<minor>` (e.g. `17.12`) | Latest build for that PostgreSQL version (what the agent pulls since Databasus v3.76.0) |
-| `12` … `18` | Latest build for that PostgreSQL major (what older agents pull) |
+| `12` … `19` | Latest build for that PostgreSQL major (what older agents pull) |
 | `<major>-<short-sha>` | Immutable build reference |
 
 ### Extensions per major
@@ -39,7 +39,7 @@ Platforms: `linux/amd64`, `linux/arm64`.
 |---|---|---|---|
 | 12, 13 | 3.6 | ✅ (upstream) | ✅ (upstream) |
 | 14, 15 | 3.7 | ✅ (added) | ❌ not packaged by PGDG |
-| 16, 17, 18 | 3.7 | ✅ (added) | ✅ (added) |
+| 16, 17, 18, 19 | 3.7 | ✅ (added) | ✅ (added) |
 
 [`scripts/extensions.sh`](scripts/extensions.sh) is the single source of truth for this
 list. The build fails if any listed extension is missing, and CI starts every image and
