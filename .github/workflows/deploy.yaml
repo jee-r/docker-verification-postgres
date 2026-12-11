@@ -62,8 +62,8 @@ jobs:
       - name: Test extensions
         run: sh scripts/test.sh verification-postgres:test-${{ matrix.pg_major }} ${{ matrix.pg_major }}
 
-      # Since Databasus v3.76.0 the agent pulls <repo>:<major>.<minor>, using the
-      # source database's version. Read it from the built image, not the matrix.
+      # Since Databasus v3.76.0 the agent pulls <repo>:<major>.<minor>, the version
+      # its release pins (as upstream does). Read it from the built image.
       - name: Read PostgreSQL version
         run: |
           pg_version="$(docker run --rm --entrypoint postgres verification-postgres:test-${{ matrix.pg_major }} -V | awk '{print $3}')"
