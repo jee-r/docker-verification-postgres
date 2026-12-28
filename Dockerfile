@@ -5,14 +5,14 @@
 # a FROM built from an ARG cannot be tracked.
 ARG PG_MAJOR=17
 
-FROM docker.io/databasus/verification-postgres:12@sha256:d1e5741316b698b2c082f75e336f1b38338e27af5b0a035b3561da9b740c3974 AS base-12
-FROM docker.io/databasus/verification-postgres:13@sha256:8af1375b0270aad32a920635058822384173520d4122741d50b2ec0720d02142 AS base-13
-FROM docker.io/databasus/verification-postgres:14@sha256:7fdfa98f715e84d72fc09311b2cd5e6f515bc68bea48ff58c957ca2b0bf02b4a AS base-14
-FROM docker.io/databasus/verification-postgres:15@sha256:ea96037a83063e85a5205aab7b5e5720aee35c3875368653a58241dec779190f AS base-15
-FROM docker.io/databasus/verification-postgres:16@sha256:c33e739b4adfc60c7e6c1e3151397e75c87d51a79d6d2ee14094cb82f7f564fe AS base-16
-FROM docker.io/databasus/verification-postgres:17@sha256:b6c63e7a2f190d386e6b92e30ff1f08b908a3683f1fae37517a49ee1f63f82ca AS base-17
-FROM docker.io/databasus/verification-postgres:18@sha256:73f22c3e26f386a7e481a12d734ab894cd19bcd5e570318b3b0abe988cbb73a5 AS base-18
-FROM docker.io/databasus/verification-postgres:19@sha256:e7342bbc938b4730a4d51bcf74c7e73e6ccfcfaa9dcbfdda849e25c600da3d09 AS base-19
+FROM docker.io/databasus/verification-postgres:12@sha256:546fa2105e06bfaf0957ba35cdb89d408a93c41827faa297971f8b5ac905c0b1 AS base-12
+FROM docker.io/databasus/verification-postgres:13@sha256:c58d854da7a8d9b360147c06f6bef6d8cfbc94d1ccbedd3a9fe266a23b621e39 AS base-13
+FROM docker.io/databasus/verification-postgres:14@sha256:3e6b8105bd2a5d705faf0f05a4fb5a32a92c0b9ab908f8b203098ad53e9590f6 AS base-14
+FROM docker.io/databasus/verification-postgres:15@sha256:a65ac7ab8a51a6d3a927769f081fbc2981179a256797e062beb80ef19c5391ef AS base-15
+FROM docker.io/databasus/verification-postgres:16@sha256:f055d923e6a42f19ef999504835ae7f1c5f61bbeb8f558a58859af4b88c8feb5 AS base-16
+FROM docker.io/databasus/verification-postgres:17@sha256:507ff79708900588cbe6cce93c0f036673a96542b253a6aaa8725c42616eca95 AS base-17
+FROM docker.io/databasus/verification-postgres:18@sha256:f06b6c8f5fbfb01616fef9ffd01f8d2ed99fd1f365a42a17382f548034ae87b1 AS base-18
+FROM docker.io/databasus/verification-postgres:19@sha256:6cd4139687fa83011a7b21ba75dedffde3b36826dfd1944354d2b4765f54f73c AS base-19
 
 FROM base-${PG_MAJOR}
 
